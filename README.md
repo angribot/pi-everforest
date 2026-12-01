@@ -130,15 +130,15 @@ pi \
   --use-theme everforest-dark-medium
 ```
 
-Validate all theme files as JSON:
+Validate all theme files against Pi's theme schema (requires [uv](https://docs.astral.sh/uv/)):
 
 ```bash
-for theme in themes/*.json; do
-  python3 -m json.tool "$theme" >/dev/null || exit 1
-done
+uvx check-jsonschema \
+  --schemafile https://pi.dev/schemas/theme.schema.json \
+  themes/*.json
 ```
 
-Theme files include Pi's JSON schema URL for editor completion and validation.
+Theme files also include the schema URL for editor completion and validation.
 
 ## Credits
 
